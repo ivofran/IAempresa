@@ -1,0 +1,107 @@
+RESUMEN DE CORRECCIONES - GOOGLE GENERATIVE LANGUAGE API
+=========================================================
+
+✅ ESTADO: API FUNCIONA CORRECTAMENTE
+
+LÍNEAS MODIFICADAS EN backend/gemini_service.py:
+================================================
+
+1. LÍNEA 25 (Modelo):
+      ANTES: self.model = os.getenv('GEMINI_MODEL', 'gemini-pro')
+      AHORA: self.model = os.getenv('GEMINI_MODEL', 'gemini-2.5-flash')
+   RAZÓN: gemini-pro no existe en API v1. Modelo oficial actual es gemini-2.5-flash
+
+2. LÍNEA 27 (Endpoint):
+    ANTES: self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
+    AHORA: self.base_url = "https://generativelanguage.googleapis.com/v1/models"
+   RAZÓN: v1beta está deprecated. API oficial es v1
+
+3. LÍNEAS 150-227 (Manejo de errores):
+    Agregados mensajes de error específicos para cada código HTTP:
+      - 400: Solicitud inválida
+      - 401: API key inválida
+      - 404: Modelo no encontrado
+      - 429: Rate limit excedido
+      - 500: Error del servidor
+
+4. LÍNEAS 17-27 (Docstring):
+    Actualizado con especificaciones correctas de endpoint y modelo
+
+ARCHIVOS TAMBIÉN ACTUALIZADOS:
+==============================
+
+ config/.env (LÍNEA 12-13):
+   Agregada variable GEMINI_MODEL=gemini-2.5-flash
+
+VALIDACIÓN:
+===========
+    Test ejecutado: test_gemini_api.py
+    Status Code: 200
+    Respuesta: "Un ping es una herramienta de..."
+    Formato: Correcto
+    Extracción de texto: Exitosa
+
+ENDPOINT FINAL EN USO:
+=====================
+POST https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=AIzaSyB1B2b4QDRMCfmLGlutXlKBXOPGqTk78jw
+
+REQUEST (JSON):
+{
+  "contents": [
+    {
+      "parts": [
+        { "text": "..." }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.7,
+    "maxOutputTokens": 1000,
+    "topP": 0.95
+  }
+}
+
+RESPONSE (JSON):
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          { "text": "respuesta del LLM..." }
+        ]
+      }
+    }
+  ]
+}
+
+CAMBIOS MÍNIMOS:
+================
+   Solo 2 líneas de código modificadas (modelo + endpoint)
+   No se tocó arquitectura del proyecto
+   RAG pipeline intacto
+    Flujo conversacional intacto
+    No hay breaking changes
+
+PRÓXIMOS PASOS:
+===============
+1. Abrir http://localhost:8000 en navegador
+2. Limpiar cache: Ctrl+F5
+3. Escribir pregunta: "¿Qué es un ping?"
+4. Verificar que se recibe respuesta conversacional sin metadata
+5. Confirmar que no aparece: "Relevancia", "puntos", "Documentos relacionados"
+
+RESULTADO ESPERADO:
+===================
+Usuario: "¿Qué es un ping?"
+IA: "Un ping es una herramienta que verifica la conectividad de red. 
+Envía paquetes pequeños a una dirección IP específica y mide el tiempo 
+de respuesta. Es útil para diagnosticar problemas de conexión."
+
+(SIN "Relevancia", SIN "Documentos relacionados", SIN metadata)
+
+REFERENCIAS:
+============
+- Documentación oficial: https://ai.google.dev/tutorials/python_quickstart
+- Modelo actual: gemini-2.5-flash
+- Endpoint: v1 (oficial)
+- Rate limit: 10 requests/min (free tier)

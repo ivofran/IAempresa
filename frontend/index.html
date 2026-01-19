@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exanet AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="img/exanet-logo.svg" alt="Exanet Logo" class="logo-img" onerror="this.src='http://localhost:5000/api/logo'">
+                <h1 class="brand-title">Exanet <span class="brand-accent">IA</span></h1>
+            </div>
+            
+            <button class="new-chat-btn" id="newChatBtn">+ Nuevo chat </button>
+                        <hr class="sidebar-divider">
+            
+            <div class="search-history">
+                <h3>Busquedas Recientes</h3>
+                <div id="historyList" class="history-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="settings-btn" id="settingsBtn">⚙️ Settings</button>
+                            <!-- Puedes reemplazar el emoji por un SVG minimalista si lo deseas -->
+            </div>
+        </aside>
+        
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <div class="chat-header">
+                <h2><span class="brand-title">Exanet <span class="brand-accent">Asistente</span></span></h2>
+                <div class="stats" id="stats">
+                    <span>Documents: <span id="docCount">0</span></span>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Bienvenido al chat de exanet IA 
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <div class="file-upload-section" id="fileUploadSection" style="display: none;">
+                    <div class="upload-progress" id="uploadProgress"></div>
+                </div>
+                
+                <form id="searchForm" onsubmit="handleSearch(event)">
+                    <div class="input-wrapper">
+                        <button type="button" class="attachment-btn" id="attachBtn" title="Subir archivos/imágenes">📎</button>
+                                                <!-- Puedes reemplazar el emoji por un SVG outline -->
+                        <button type="button" class="attachment-btn" id="imageBtn" title="Subir imágenes para procesar (OCR)">🖼️</button>
+                                                <!-- Puedes reemplazar el emoji por un SVG outline -->
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Escribe tu pregunta aquí..." 
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="send-btn">Send</button>
+                                            <!-- Puedes reemplazar el texto por un ícono SVG de enviar -->
+                    </div>
+                </form>
+                
+                <!-- Hidden file inputs -->
+                <input type="file" id="fileInput" multiple style="display: none;" accept=".txt,.pdf,.doc,.docx,.csv,.md,.xls,.xlsx,.ppt,.pptx,text/*,application/*">
+                <input type="file" id="imageInput" multiple style="display: none;" accept="image/*,.jpg,.jpeg,.png,.gif,.bmp,.tiff,.tif">
+            </div>
+        </main>
+    </div>
+    
+    <!-- GUARDIÁN - Camera Mascot Character -->
+    <div class="camera-mascot" id="cameraMascot" data-state="normal">
+        <!-- Cuerpo principal de la cámara -->
+        <div class="camera-body-main">
+            <!-- LEDs de estado (arriba del cuerpo) -->
+            <div class="led-indicator" id="mascotLED"></div>
+            
+            <!-- Lente/Ojo grande -->
+            <div class="camera-eye-main">
+                <!-- Pupila animada -->
+                <div class="eye-pupil"></div>
+                <!-- Brillo/reflejo del ojo -->
+                <div class="eye-shine"></div>
+                <!-- Expresión (párpado, cruz, etc) -->
+                <div class="eye-expression"></div>
+            </div>
+        </div>
+        
+        <!-- Brazo izquierdo -->
+        <div class="camera-arm-simple left-arm-simple">
+            <div class="hand-simple"></div>
+        </div>
+        
+        <!-- Brazo derecho -->
+        <div class="camera-arm-simple right-arm-simple">
+            <div class="hand-simple"></div>
+        </div>
+        
+        <!-- Pierna izquierda -->
+        <div class="camera-leg-simple left-leg-simple">
+            <div class="shoe-simple"></div>
+        </div>
+        
+        <!-- Pierna derecha -->
+        <div class="camera-leg-simple right-leg-simple">
+            <div class="shoe-simple"></div>
+        </div>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeSettings()">&times;</span>
+            <h2>Configuracion</h2>
+                        <!-- Puedes agregar un ícono de engranaje SVG aquí para más estilo -->
+            
+            <div class="settings-group">
+                <label for="userIdInput">User ID:</label>
+                <input type="text" id="userIdInput" placeholder="Enter your user ID">
+            </div>
+            
+            <div class="settings-group">
+                <label for="apiUrlInput">API URL:</label>
+                <input type="text" id="apiUrlInput" value="http://localhost:5000">
+            </div>
+            
+            <div class="settings-group">
+                <label for="autoSearchSwitch">
+                    <input type="checkbox" id="autoSearchSwitch" checked>
+                    Enable Web Search
+                </label>
+            </div>
+            
+            <button onclick="saveSettings()" class="btn-primary">Save Settings</button>
+        </div>
+    </div>
+    
+    <!-- Security Camera Welcome Animation -->
+    <div id="securityCameraModal" class="security-camera-modal active">
+        <div class="camera-container">
+            <!-- Cámara SVG -->
+            <div class="camera-body">
+                <div class="camera-lens">
+                    <div class="camera-scan-line"></div>
+                </div>
+            </div>
+            
+            <!-- Texto de bienvenida -->
+            <div class="welcome-text">
+                <h1 class="camera-greeting">Hola, bienvenido a</h1>
+                <h2 class="camera-brand">Exanet <span class="camera-accent">IA</span></h2>
+                <p class="camera-subtitle">Sistema de Inteligencia Artificial</p>
+            </div>
+            
+            <!-- Botón para iniciar -->
+            <button class="start-chat-btn" onclick="skipSecurityCamera()">Iniciar Chat →</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

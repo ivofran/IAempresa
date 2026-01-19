@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Carga de Archivos - Exanet AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .steps {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        
+        .step:last-child {
+            margin-bottom: 0;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .step-content p {
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .file-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .file-type {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .feature {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .feature strong {
+            color: #667eea;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .button:hover {
+            transform: scale(1.05);
+        }
+        
+        code {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d73a49;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📤 Carga de Archivos</h1>
+            <p>Entrena tu IA con tus propios documentos</p>
+        </div>
+        
+        <div class="content">
+            <!-- Introducción -->
+            <div class="section">
+                <h2>¿Qué es la Carga de Archivos?</h2>
+                <p>La funcionalidad de carga de archivos te permite subir documentos a la plataforma para que la IA los lea y aprenda de ellos. Una vez procesados, puedes buscar información dentro de tus propios documentos junto con los resultados de búsqueda en la web.</p>
+                
+                <div class="success">
+                    <strong>✓ Beneficios:</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Búsqueda en tus documentos internos</li>
+                        <li>Procesamiento automático de contenido</li>
+                        <li>Integración con búsqueda web</li>
+                        <li>Almacenamiento seguro en base de datos</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Cómo usar -->
+            <div class="section">
+                <h2>Cómo Usar</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Abre la Aplicación</h4>
+                            <p>Ve a <code>http://localhost:8000</code> en tu navegador</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Haz Clic en el Botón 📎</h4>
+                            <p>Encontrarás el botón de clip junto al campo de búsqueda</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Selecciona tus Archivos</h4>
+                            <p>Elige uno o múltiples archivos del tipo soportado</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Espera la Confirmación</h4>
+                            <p>Los archivos se procesarán automáticamente y aparecerá una confirmación</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>¡Busca tu Contenido!</h4>
+                            <p>Ahora puedes buscar en tus documentos cargados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tipos de Archivo -->
+            <div class="section">
+                <h2>Tipos de Archivo Soportados</h2>
+                <div class="file-types">
+                    <div class="file-type">📄 TXT</div>
+                    <div class="file-type">📝 DOCX</div>
+                    <div class="file-type">📕 PDF</div>
+                    <div class="file-type">📊 CSV</div>
+                    <div class="file-type">📋 MD</div>
+                    <div class="file-type">📃 DOC</div>
+                </div>
+                
+                <div class="feature">
+                    <strong>Tamaño máximo:</strong> 10 MB por archivo
+                </div>
+                <div class="feature">
+                    <strong>Cantidad:</strong> Sin límite de archivos simultáneos
+                </div>
+            </div>
+            
+            <!-- Características -->
+            <div class="section">
+                <h2>Características</h2>
+                
+                <h3>Procesamiento Automático</h3>
+                <p>Los archivos se procesan automáticamente extrayendo todo el texto:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>PDFs: Se extraen hasta 20 páginas</li>
+                    <li>CSVs: Se procesan hasta 100 filas</li>
+                    <li>Word: Se extrae todo el contenido</li>
+                    <li>Texto: Se lee completamente</li>
+                </ul>
+                
+                <h3>Búsqueda Inteligente</h3>
+                <p>Después de cargar un archivo, puedes:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Buscar información dentro de tus documentos</li>
+                    <li>Ver resultados tanto locales como de Google</li>
+                    <li>Diferenciar entre fuentes (📚 Locales vs 🌐 Web)</li>
+                </ul>
+                
+                <h3>Seguimiento de Progreso</h3>
+                <p>Durante la carga verás:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>🔄 Subiendo - El archivo se está cargando</li>
+                    <li>✅ Exitoso - El archivo fue procesado</li>
+                    <li>❌ Error - Hubo un problema (con detalles)</li>
+                </ul>
+            </div>
+            
+            <!-- Ejemplo -->
+            <div class="section">
+                <h2>Ejemplo de Uso</h2>
+                <h3>Escenario: Cargar un Manual Técnico</h3>
+                <ol style="margin-left: 20px;">
+                    <li>Tienes un PDF con especificaciones técnicas de tu empresa</li>
+                    <li>Haces clic en 📎 y seleccionas el PDF</li>
+                    <li>El sistema extrae el texto del PDF</li>
+                    <li>Ahora puedes buscar: "¿Cuál es la configuración de...?"</li>
+                    <li>Obtendrás resultados de tu documento interno + Google</li>
+                </ol>
+            </div>
+            
+            <!-- Limitaciones -->
+            <div class="section">
+                <h2>Limitaciones Actuales</h2>
+                <div class="note">
+                    <strong>⚠️ PostgreSQL Requerido:</strong> Para que los archivos se guarden permanentemente, PostgreSQL debe estar disponible. Sin la base de datos, los archivos se procesan correctamente pero no se persisten.
+                </div>
+                
+                <ul style="margin-left: 20px;">
+                    <li>Máximo 10 MB por archivo</li>
+                    <li>PDFs limitados a 20 páginas</li>
+                    <li>CSVs limitados a 100 filas</li>
+                    <li>Solo 6 formatos de archivo soportados</li>
+                </ul>
+            </div>
+            
+            <!-- Mejoras Futuras -->
+            <div class="section">
+                <h2>Mejoras Futuras 🚀</h2>
+                <ul style="margin-left: 20px;">
+                    <li>Soporte para más formatos (Excel, PowerPoint, imágenes OCR)</li>
+                    <li>Carga asincrónica para archivos muy grandes</li>
+                    <li>Carpetas y organización de archivos</li>
+                    <li>Control de acceso por usuario</li>
+                    <li>Previsualización de contenido antes de cargar</li>
+                    <li>Descarga y eliminación de archivos</li>
+                    <li>Análisis de similitud entre documentos</li>
+                </ul>
+            </div>
+            
+            <!-- Troubleshooting -->
+            <div class="section">
+                <h2>Solución de Problemas</h2>
+                
+                <h3>❌ "Archivo no permitido"</h3>
+                <p>Verifica que el archivo sea uno de estos tipos: TXT, PDF, DOCX, DOC, CSV, MD</p>
+                
+                <h3>❌ "El archivo es demasiado grande"</h3>
+                <p>El archivo excede 10 MB. Intenta con un archivo más pequeño o divídelo.</p>
+                
+                <h3>❌ "Error al procesar"</h3>
+                <p>Posibles causas:</p>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li>El archivo está dañado o corrupto</li>
+                    <li>El Backend no está corriendo (verifica puerto 5000)</li>
+                    <li>Problema con la base de datos</li>
+                </ul>
+                
+                <h3>⚠️ Mis archivos no aparecen en búsquedas</h3>
+                <p>Asegúrate de:</p>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li>Que la carga haya completado exitosamente</li>
+                    <li>Que PostgreSQL esté corriendo</li>
+                    <li>Usar palabras clave del documento en tu búsqueda</li>
+                </ul>
+            </div>
+            
+            <!-- API para Desarrolladores -->
+            <div class="section">
+                <h2>API para Desarrolladores</h2>
+                <p>Puedes integrar la carga de archivos en tu propia aplicación:</p>
+                
+                <h3>Endpoint: POST /api/upload</h3>
+                <pre>curl -X POST http://localhost:5000/api/upload \
+  -F "file=@documento.pdf"</pre>
+                
+                <h3>Respuesta Exitosa (201):</h3>
+                <pre>{
+  "success": true,
+  "title": "documento",
+  "document_id": 123,
+  "content_length": 5000,
+  "message": "File uploaded and indexed successfully"
+}</pre>
+            </div>
+            
+            <!-- Llamada a acción -->
+            <div class="section">
+                <h2>¿Listo para Empezar?</h2>
+                <p>Ve a la aplicación y prueba la funcionalidad de carga de archivos.</p>
+                <a href="http://localhost:8000" class="button">Abrir Exanet AI 🚀</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📚 Documentación de Carga de Archivos - Exanet AI</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Para más información, consulta <a href="#">UPLOAD_FEATURE.md</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

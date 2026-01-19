@@ -1,0 +1,60 @@
+Inteligencia Artificial y Machine Learning
+
+La Inteligencia Artificial (IA) es una rama de la informática que se ocupa de crear máquinas
+inteligentes que puedan realizar tareas que generalmente requieren inteligencia humana.
+
+Definición de Machine Learning:
+Machine Learning es una rama de la IA que se enfoca en el desarrollo de algoritmos y técnicas
+que permiten a las computadoras aprender de los datos y mejorar su rendimiento en tareas
+específicas sin ser programadas explícitamente.
+
+Tipos de Machine Learning:
+
+1. Aprendizaje Supervisado (Supervised Learning):
+   - El algoritmo aprende de datos etiquetados
+   - Ejemplos: Regresión, Clasificación
+   - Aplicaciones: Predicción de precios, detección de spam
+
+2. Aprendizaje No Supervisado (Unsupervised Learning):
+   - El algoritmo encuentra patrones en datos no etiquetados
+   - Ejemplos: Clustering, Reducción de dimensionalidad
+   - Aplicaciones: Segmentación de clientes, detección de anomalías
+
+3. Aprendizaje Reforzado (Reinforcement Learning):
+   - El algoritmo aprende mediante prueba y error
+   - Ejemplo: Un agente interactúa con el entorno y recibe recompensas
+   - Aplicaciones: Juegos, robótica, conducción autónoma
+
+Algoritmos Populares:
+
+- Regresión Lineal: Predice valores continuos
+- Árbol de Decisión: Modelado de decisiones basado en características
+- Redes Neuronales: Inspiradas en el cerebro humano
+- Support Vector Machines (SVM): Clasificación y regresión
+- K-Means: Agrupamiento de datos
+- Random Forest: Conjunto de árboles de decisión
+
+Aplicaciones del Machine Learning:
+
+1. Reconocimiento de imágenes y visión por computadora
+2. Procesamiento de lenguaje natural (NLP)
+3. Recomendaciones de productos (Netflix, Amazon)
+4. Vehículos autónomos
+5. Detección de fraude financiero
+6. Diagnóstico médico
+7. Análisis de sentimientos
+8. Predicción del mercado
+
+El futuro del Machine Learning:
+
+El machine learning seguirá evolucionando con:
+- Modelos más eficientes y rápidos
+- Explicabilidad mejorada (XAI - Explainable AI)
+- Aprendizaje federado
+- IA cuántica
+- Integración con edge computing
+
+Conclusión:
+El Machine Learning es una tecnología transformadora que está revolucionando industrias
+y cambiando la forma en que vivimos y trabajamos. Su potencial es prácticamente ilimitado,
+desde medicina hasta transporte y educación.

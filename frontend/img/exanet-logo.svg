@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <style>
+      .grey-dark { fill: #808080; }
+      .grey-light { fill: #a0a0a0; }
+      .green-neon { fill: #52db1c; }
+      .text-grey { fill: #808080; font-family: Arial, sans-serif; font-size: 64px; font-weight: bold; }
+      .text-green { fill: #52db1c; font-family: Arial, sans-serif; font-size: 64px; font-weight: bold; }
+    </style>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="400" fill="transparent"/>
+  
+  <!-- Outer grey circle (back) -->
+  <circle cx="200" cy="140" r="95" class="grey-light" opacity="0.7"/>
+  
+  <!-- Outer grey circle (front) -->
+  <path d="M 105 140 A 95 95 0 0 0 200 235 A 95 95 0 0 0 295 140" class="grey-dark" opacity="0.8"/>
+  
+  <!-- Green checkmark top part -->
+  <path d="M 150 130 L 185 95 L 220 125" fill="none" stroke="#52db1c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Green checkmark bottom part -->
+  <path d="M 185 95 L 245 155" fill="none" stroke="#52db1c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Text: exa -->
+  <text x="200" y="320" text-anchor="middle" class="text-grey">exa</text>
+  
+  <!-- Text: net -->
+  <text x="268" y="320" text-anchor="middle" class="text-green">net</text>
+</svg>
